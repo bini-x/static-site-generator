@@ -83,3 +83,15 @@ def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
         if tail_node.text != "":
             nl.append(tail_node)
     return nl
+
+
+def text_to_textnodes(txt):
+    text_node = TextNode(txt, TextType.TEXT)
+    filtrated = split_nodes_link(
+        split_nodes_image(split_nodes_delimiter([text_node], "**", TextType.BOLD))
+    )
+
+    italics = split_nodes_delimiter(filtrated, "_", TextType.ITALIC)
+    code = split_nodes_delimiter(italics, "`", TextType.CODE)
+
+    return code
