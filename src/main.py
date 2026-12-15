@@ -1,9 +1,9 @@
 from textnode import TextNode, TextType
+from copystatic import copystatic
 
 
 def main():
-    obj = TextNode("text", TextType.LINK, "www.ex.com")
-    print(obj)
+    copystatic("static/", "public/")
 
 
 main()
