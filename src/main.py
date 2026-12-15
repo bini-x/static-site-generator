@@ -1,11 +1,10 @@
-from textnode import TextNode, TextType
 from copystatic import copystatic
-from generatepage import generate_page
+from generatepage import generate_pages_recursive
 
 
 def main():
     copystatic("static/", "public/")
-    generate_page("content/index.md", "template.html", "public/index.html")
+    generate_pages_recursive("content/", "template.html", "public/")
 
 
 main()

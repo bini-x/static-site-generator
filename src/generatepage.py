@@ -26,3 +26,15 @@ def generate_page(from_path, template_path, dest_path):
         os.makedirs(dest_dir, exist_ok=True)
     with open(dest_path, "w") as f:
         f.write(final_content)
+
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    filenames = os.listdir(dir_path_content)
+    for filename in filenames:
+        source = os.path.join(dir_path_content, filename)
+        destination = os.path.join(dest_dir_path, filename)
+        if os.path.isfile(source):
+            destination_to_html = destination.replace(".md", ".html")
+            generate_page(source, template_path, destination_to_html)
+        else:
+            generate_pages_recursive(source, template_path, destination)
